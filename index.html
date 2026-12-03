@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#3B5BDB" />
-  <meta name="description" content="Portal Web Terpadu SDN Kesilir 02 - Penghubung resmi berbagai layanan digital, web sekolah, e-rapor nilai, absensi, dan administrasi." />
+  <meta name="theme-color" content="#4B56E8" />
+  <meta name="description" content="Portal Web Khusus Admin SDN Kesilir 02 - Penghubung terpadu berbagai aplikasi sekolah." />
   <title>Portal Web SDN Kesilir 02</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -16,47 +16,42 @@
   <script src="https://unpkg.com/lucide@0.395.0/dist/umd/lucide.min.js"></script>
 
   <!-- =====================================================================
-       2. CSS STYLES (DESIGN SYSTEM & RESPONSIVE LAYOUT)
+       2. CSS STYLES (REPLIKASI VISUAL FOTO REFERENSI + ADMIN-ONLY GATE)
        ===================================================================== -->
   <style>
     :root {
-      /* Surface & Brand Colors */
-      --bg-page: #F5F7FB;
+      --bg-page: #F7F8FC;
       --bg-surface: #FFFFFF;
-      --header-gradient: linear-gradient(135deg, #4338CA 0%, #3B5BDB 55%, #2563EB 100%);
-      --primary-indigo: #4F46E5;
-      --primary-indigo-dark: #3730A3;
-      --primary-indigo-soft: #EEF2FF;
-      --text-primary: #1E293B;
-      --text-secondary: #64748B;
-      --text-muted: #94A3B8;
-      --border-light: #E2E8F0;
+      --header-gradient: linear-gradient(135deg, #6246EA 0%, #445CE9 52%, #1D70E8 100%);
+      --primary-purple: #5B3CE6;
+      --primary-purple-dark: #4527C9;
+      --primary-soft: #EFEAFF;
+      --text-primary: #1A1F36;
+      --text-secondary: #697386;
+      --text-muted: #8792A2;
+      --border-light: #E8ECF4;
 
-      /* 7 Tema Warna Pastel Kartu (Sesuai Desain Referensi) */
-      --card-purple-bg: #F3EFFE;
-      --card-purple-icon: #5B46F6;
-      --card-orange-bg: #FFF3E8;
-      --card-orange-icon: #F97316;
-      --card-blue-bg:   #EBF5FF;
-      --card-blue-icon:   #2563EB;
-      --card-green-bg:  #E8F8F2;
-      --card-green-icon:  #10B981;
-      --card-pink-bg:   #FDECEF;
-      --card-pink-icon:   #EC4899;
-      --card-yellow-bg: #FEF8E6;
-      --card-yellow-icon: #F59E0B;
-      --card-teal-bg:   #E6F7F5;
-      --card-teal-icon:   #0D9488;
+      /* 10 Tema Warna Pastel Kartu (Sama Persis Foto Referensi) */
+      --c-purple-bg: #F3EEFF; --c-purple-icon: #5B3CE6;
+      --c-orange-bg: #FFF1E4; --c-orange-icon: #F57C00;
+      --c-blue-bg:   #EBF4FF; --c-blue-icon:   #2B7DE9;
+      --c-green-bg:  #E7F8F0; --c-green-icon:  #00A86B;
+      --c-pink-bg:   #FDEBF3; --c-pink-icon:   #EC407A;
+      --c-yellow-bg: #FFF8E1; --c-yellow-icon: #F4B400;
+      --c-cobalt-bg: #EBF1FF; --c-cobalt-icon: #1E64E8;
+      --c-teal-bg:   #E5F7F5; --c-teal-icon:   #00A99D;
+      --c-lime-bg:   #ECF9EA; --c-lime-icon:   #43B049;
+      --c-sky-bg:    #ECF4FD; --c-sky-icon:    #4A90E2;
 
-      /* Radius & Elevation Shadows */
-      --radius-header: 28px;
+      --radius-header: 26px;
       --radius-card: 16px;
       --radius-search: 16px;
       --radius-modal: 22px;
-      --shadow-search: 0 10px 25px -5px rgba(37, 99, 235, 0.16);
-      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-card-hover: 0 12px 24px -6px rgba(79, 70, 229, 0.16);
-      --shadow-nav: 0 -4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-search: 0 8px 24px rgba(34, 52, 130, 0.14);
+      --shadow-card: 0 4px 12px rgba(20, 30, 60, 0.05);
+      --shadow-card-hover: 0 10px 22px rgba(91, 60, 230, 0.14);
+      --shadow-events: 0 6px 18px rgba(20, 30, 60, 0.055);
+      --shadow-nav: 0 -4px 18px rgba(15, 23, 42, 0.06);
       --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -75,120 +70,213 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
-      padding-bottom: 92px;
       overflow-x: hidden;
     }
 
-    /* Container Utama Responsif */
-    .app-shell {
+    /* =====================================================================
+       HALAMAN LOGIN EKSKLUSIF ADMIN (AUTH GATE)
+       ===================================================================== */
+    .login-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--header-gradient);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-gate::before {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      top: -110px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .login-gate::after {
+      content: '';
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      bottom: -120px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .login-gate.hidden {
+      display: none;
+    }
+
+    .login-box {
       width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
+      max-width: 390px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 30px 24px 26px;
+      box-shadow: 0 24px 60px rgba(17, 24, 72, 0.3);
+      position: relative;
+      z-index: 2;
+      animation: modalPop 0.25s ease-out;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-logo-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--header-gradient);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(74, 86, 232, 0.35);
+    }
+
+    .login-brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .login-brand p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    .login-restricted-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-top: 10px;
     }
 
     /* =====================================================================
-       HEADER GRADIEN MELENGKUNG (HERO SECTION)
+       PORTAL SHELL (TERSEMBUNYI SEBELUM ADMIN LOGIN)
+       ===================================================================== */
+    .portal-app {
+      display: none;
+      padding-bottom: 86px;
+      min-height: 100vh;
+    }
+
+    .portal-app.unlocked {
+      display: block;
+    }
+
+    /* =====================================================================
+       HEADER GRADIEN MELENGKUNG (SAMA PERSIS FOTO REFERENSI)
        ===================================================================== */
     .portal-header {
       background: var(--header-gradient);
       color: #FFFFFF;
-      padding: 20px 20px 52px;
+      padding: 18px 18px 46px;
       border-radius: 0 0 var(--radius-header) var(--radius-header);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 30px -10px rgba(59, 91, 219, 0.45);
     }
 
-    /* Ornamen Gelombang Dekoratif Latar Header */
+    /* Efek cahaya halus melengkung seperti di foto referensi */
     .portal-header::before {
       content: '';
       position: absolute;
-      top: -60px;
-      right: -40px;
-      width: 220px;
-      height: 220px;
+      top: -55px;
+      right: -35px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 68%);
       pointer-events: none;
     }
 
     .portal-header::after {
       content: '';
       position: absolute;
-      bottom: -80px;
+      bottom: -95px;
       left: -30px;
-      width: 240px;
-      height: 240px;
+      width: 270px;
+      height: 220px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, rgba(99, 102, 241, 0) 70%);
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.25) 0%, rgba(167, 139, 250, 0) 70%);
       pointer-events: none;
     }
 
     .header-inner {
-      max-width: 1080px;
+      max-width: 960px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
-    }
-
-    .header-top-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .header-left {
+    .header-left-wrap {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 16px;
       min-width: 0;
     }
 
-    .icon-btn-header {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.12);
+    .hamburger-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: var(--transition-fast);
+      border-radius: 10px;
+      margin-top: 2px;
       flex-shrink: 0;
-      position: relative;
+      transition: background 0.2s ease;
     }
 
-    .icon-btn-header:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
+    .hamburger-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
 
-    .header-title-group {
+    .header-text-block {
       min-width: 0;
     }
 
     .portal-title {
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #FFFFFF;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .portal-greeting {
-      margin-top: 10px;
     }
 
     .greeting-main {
-      font-size: 14.5px;
+      margin-top: 8px;
+      font-size: 14px;
       font-weight: 700;
       color: #FFFFFF;
       display: flex;
@@ -198,115 +286,112 @@
 
     .greeting-sub {
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
       margin-top: 2px;
     }
 
-    .header-right {
+    .header-right-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .notif-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      border-radius: 50%;
+      transition: background 0.2s ease;
+    }
+
+    .notif-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
 
     .notif-badge {
       position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
+      top: 3px;
+      right: 3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
       border-radius: 999px;
       background: #EF4444;
       color: #FFFFFF;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #3B5BDB;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
 
-    .avatar-btn {
-      width: 42px;
-      height: 42px;
+    .avatar-circle-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: #FFFFFF;
-      color: var(--primary-indigo);
-      border: 2px solid rgba(255, 255, 255, 0.7);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: #E8F0FE;
+      padding: 0;
+      overflow: hidden;
       cursor: pointer;
-      position: relative;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-      transition: var(--transition-fast);
-    }
-
-    .avatar-btn:hover {
-      transform: scale(1.04);
-    }
-
-    .avatar-icon-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      transition: transform 0.2s ease;
     }
 
-    .avatar-status-dot {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #94A3B8;
-      border: 2px solid #FFFFFF;
-    }
-
-    .avatar-status-dot.online {
-      background: #10B981;
+    .avatar-circle-btn:hover {
+      transform: scale(1.05);
     }
 
     /* =====================================================================
-       FLOATING SEARCH BAR
+       KONTEN UTAMA & FLOATING SEARCH BAR
        ===================================================================== */
     .main-content {
       padding: 0 16px;
-      max-width: 1112px;
+      max-width: 992px;
       margin: 0 auto;
     }
 
     .search-wrapper {
-      margin-top: -26px;
+      margin-top: -25px;
       position: relative;
       z-index: 10;
     }
 
     .search-box {
-      background: var(--bg-surface);
+      background: #FFFFFF;
       border-radius: var(--radius-search);
       box-shadow: var(--shadow-search);
       display: flex;
       align-items: center;
-      padding: 4px 14px;
-      height: 52px;
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      transition: var(--transition-fast);
+      padding: 0 16px;
+      height: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: box-shadow 0.2s ease;
     }
 
     .search-box:focus-within {
-      border-color: var(--primary-indigo);
-      box-shadow: 0 12px 28px -5px rgba(79, 70, 229, 0.22);
+      box-shadow: 0 10px 28px rgba(74, 86, 232, 0.22);
     }
 
     .search-icon {
-      color: var(--primary-indigo);
+      color: var(--primary-purple);
       display: flex;
       align-items: center;
-      margin-right: 10px;
+      margin-right: 11px;
       flex-shrink: 0;
     }
 
@@ -322,12 +407,12 @@
     }
 
     .search-input::placeholder {
-      color: var(--text-muted);
+      color: #9CA3AF;
     }
 
     .search-clear-btn {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: none;
       background: #F1F5F9;
@@ -343,167 +428,10 @@
     }
 
     /* =====================================================================
-       ADMIN BANNER BAR (HANYA TAMPIL SAAT ADMIN LOGIN)
-       ===================================================================== */
-    .admin-bar {
-      display: none;
-      margin-top: 16px;
-      background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
-      border: 1px solid #C7D2FE;
-      border-radius: 16px;
-      padding: 12px 16px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .admin-bar.active {
-      display: flex;
-    }
-
-    .admin-bar-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .admin-badge-pill {
-      background: var(--primary-indigo);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .admin-email-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .admin-bar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* =====================================================================
-       TOMBOL REUSABLE
-       ===================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 15px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition-fast);
-      text-decoration: none;
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary-indigo);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-indigo-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: #FFFFFF;
-      color: var(--primary-indigo);
-      border: 1px solid #C7D2FE;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #F8FAFC;
-    }
-
-    .btn-danger {
-      background: #FEE2E2;
-      color: #DC2626;
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #FECACA;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: #F1F5F9;
-      color: var(--text-primary);
-    }
-
-    /* =====================================================================
-       CATEGORY FILTER PILLS
-       ===================================================================== */
-    .category-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 16px 0 4px;
-      scrollbar-width: none;
-    }
-
-    .category-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-light);
-      background: #FFFFFF;
-      color: var(--text-secondary);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: var(--transition-fast);
-    }
-
-    .cat-pill:hover {
-      border-color: #CBD5E1;
-      color: var(--text-primary);
-    }
-
-    .cat-pill.active {
-      background: var(--primary-indigo);
-      color: #FFFFFF;
-      border-color: var(--primary-indigo);
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22);
-    }
-
-    /* =====================================================================
-       SECTION HEADERS
+       SECTION HEADERS (QUICK ACCESS & UPCOMING EVENTS)
        ===================================================================== */
     .section-block {
-      margin-top: 18px;
+      margin-top: 22px;
     }
 
     .section-header {
@@ -517,40 +445,58 @@
     .section-title {
       font-size: 17px;
       font-weight: 800;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: #111827;
+      letter-spacing: -0.01em;
     }
 
-    .count-chip {
-      font-size: 11.5px;
-      font-weight: 700;
-      background: #E2E8F0;
-      color: var(--text-secondary);
-      padding: 2px 8px;
-      border-radius: 999px;
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .section-link-btn {
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--primary-indigo);
+      color: var(--primary-purple);
       background: transparent;
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      padding: 4px 2px;
     }
 
     .section-link-btn:hover {
       text-decoration: underline;
     }
 
+    .edit-mode-toggle {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #DDD6FE;
+      background: #F5F3FF;
+      color: var(--primary-purple);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition-fast);
+    }
+
+    .edit-mode-toggle.active {
+      background: var(--primary-purple);
+      color: #FFFFFF;
+      border-color: var(--primary-purple);
+    }
+
     /* =====================================================================
-       QUICK ACCESS GRID (3 KOLOM MOBILE, 4 TABLET, 5 DESKTOP)
+       GRID KARTU APLIKASI PASTEL (3 KOLOM MOBILE PERSIS FOTO REFERENSI)
        ===================================================================== */
     .apps-grid {
       display: grid;
@@ -561,49 +507,48 @@
     @media (min-width: 640px) {
       .apps-grid {
         grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
+        gap: 15px;
       }
       .portal-header {
-        padding: 26px 28px 56px;
+        padding: 24px 24px 52px;
       }
       .portal-title {
-        font-size: 23px;
+        font-size: 24px;
       }
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 960px) {
       .apps-grid {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 18px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
       }
     }
 
-    /* Kartu Aplikasi Pastel (Replikasi Screenshot Referensi) */
     .app-card {
       border-radius: var(--radius-card);
-      padding: 14px 12px 12px;
+      padding: 13px 11px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 124px;
+      min-height: 118px;
       position: relative;
       cursor: pointer;
       text-decoration: none;
       box-shadow: var(--shadow-card);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       user-select: none;
     }
 
     @media (min-width: 640px) {
       .app-card {
-        padding: 18px 16px 14px;
-        min-height: 142px;
+        padding: 16px 15px 14px;
+        min-height: 134px;
       }
     }
 
     .app-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-card-hover);
     }
 
@@ -611,34 +556,43 @@
       transform: scale(0.98);
     }
 
-    /* Tema Warna Pastel Kartu */
-    .theme-purple { background-color: var(--card-purple-bg); }
-    .theme-purple .app-card-icon { background-color: var(--card-purple-icon); }
+    /* 10 Tema Warna Pastel Identik Referensi */
+    .theme-purple { background-color: var(--c-purple-bg); }
+    .theme-purple .app-card-icon { background-color: var(--c-purple-icon); }
 
-    .theme-orange { background-color: var(--card-orange-bg); }
-    .theme-orange .app-card-icon { background-color: var(--card-orange-icon); }
+    .theme-orange { background-color: var(--c-orange-bg); }
+    .theme-orange .app-card-icon { background-color: var(--c-orange-icon); }
 
-    .theme-blue { background-color: var(--card-blue-bg); }
-    .theme-blue .app-card-icon { background-color: var(--card-blue-icon); }
+    .theme-blue { background-color: var(--c-blue-bg); }
+    .theme-blue .app-card-icon { background-color: var(--c-blue-icon); }
 
-    .theme-green { background-color: var(--card-green-bg); }
-    .theme-green .app-card-icon { background-color: var(--card-green-icon); }
+    .theme-green { background-color: var(--c-green-bg); }
+    .theme-green .app-card-icon { background-color: var(--c-green-icon); }
 
-    .theme-pink { background-color: var(--card-pink-bg); }
-    .theme-pink .app-card-icon { background-color: var(--card-pink-icon); }
+    .theme-pink { background-color: var(--c-pink-bg); }
+    .theme-pink .app-card-icon { background-color: var(--c-pink-icon); }
 
-    .theme-yellow { background-color: var(--card-yellow-bg); }
-    .theme-yellow .app-card-icon { background-color: var(--card-yellow-icon); }
+    .theme-yellow { background-color: var(--c-yellow-bg); }
+    .theme-yellow .app-card-icon { background-color: var(--c-yellow-icon); }
 
-    .theme-teal { background-color: var(--card-teal-bg); }
-    .theme-teal .app-card-icon { background-color: var(--card-teal-icon); }
+    .theme-cobalt { background-color: var(--c-cobalt-bg); }
+    .theme-cobalt .app-card-icon { background-color: var(--c-cobalt-icon); }
+
+    .theme-teal { background-color: var(--c-teal-bg); }
+    .theme-teal .app-card-icon { background-color: var(--c-teal-icon); }
+
+    .theme-lime { background-color: var(--c-lime-bg); }
+    .theme-lime .app-card-icon { background-color: var(--c-lime-icon); }
+
+    .theme-sky { background-color: var(--c-sky-bg); }
+    .theme-sky .app-card-icon { background-color: var(--c-sky-icon); }
 
     .app-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .app-card-icon {
@@ -650,24 +604,24 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
     }
 
     @media (min-width: 640px) {
       .app-card-icon {
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
       }
     }
 
     .app-card-badge {
-      background: #4F46E5;
+      background: #6246EA;
       color: #FFFFFF;
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 3px 7px;
-      border-radius: 999px;
+      letter-spacing: 0.03em;
+      padding: 4px 8px;
+      border-radius: 8px;
       text-transform: uppercase;
       line-height: 1;
     }
@@ -679,14 +633,13 @@
     .app-card-title {
       font-size: 13px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #111827;
       line-height: 1.25;
       margin-bottom: 3px;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      overflow-wrap: break-word;
     }
 
     @media (min-width: 640px) {
@@ -697,20 +650,18 @@
 
     .app-card-footer {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 4px;
     }
 
     .app-card-subtitle {
       font-size: 10.5px;
-      color: var(--text-secondary);
+      color: #6B7280;
       line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      white-space: nowrap;
       overflow: hidden;
-      overflow-wrap: break-word;
+      text-overflow: ellipsis;
     }
 
     @media (min-width: 640px) {
@@ -720,7 +671,7 @@
     }
 
     .app-card-arrow {
-      color: var(--text-muted);
+      color: #9CA3AF;
       display: flex;
       align-items: center;
       flex-shrink: 0;
@@ -728,39 +679,47 @@
     }
 
     .app-card:hover .app-card-arrow {
-      transform: translateX(3px);
-      color: var(--primary-indigo);
+      transform: translateX(2px);
+      color: var(--primary-purple);
     }
 
-    /* Kontrol Edit & Hapus Khusus Mode Admin di Kartu */
+    /* Tombol Edit & Hapus di Kartu (Tampil Saat Mode Kelola Aktif / Hover) */
     .card-admin-controls {
       position: absolute;
       top: 8px;
       right: 8px;
-      display: flex;
+      display: none;
       gap: 4px;
       z-index: 5;
+    }
+
+    .apps-grid.manage-mode .card-admin-controls {
+      display: flex;
+    }
+
+    .apps-grid.manage-mode .app-card-badge {
+      display: none;
     }
 
     .mini-action-btn {
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
       transition: var(--transition-fast);
     }
 
     .mini-action-btn.edit:hover {
-      background: var(--primary-indigo);
+      background: var(--primary-purple);
       color: #FFFFFF;
-      border-color: var(--primary-indigo);
+      border-color: var(--primary-purple);
     }
 
     .mini-action-btn.delete:hover {
@@ -770,20 +729,19 @@
     }
 
     /* =====================================================================
-       UPCOMING EVENTS / AGENDA SEKOLAH (SESUAI REFERENSI)
+       UPCOMING EVENTS / AGENDA SEKOLAH (SAMA PERSIS FOTO REFERENSI)
        ===================================================================== */
-    .events-container {
-      background: var(--bg-surface);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-light);
+    .events-card-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 6px 14px 12px;
+      box-shadow: var(--shadow-events);
+      border: 1px solid rgba(232, 236, 244, 0.85);
     }
 
     .event-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
     }
 
     .event-item {
@@ -791,15 +749,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      background: #F8FAFC;
-      border: 1px solid #EEF2F6;
-      transition: var(--transition-fast);
+      padding: 12px 2px;
+      border-bottom: 1px solid #F1F5F9;
     }
 
-    .event-item:hover {
-      background: #F1F5F9;
+    .event-item:last-child {
+      border-bottom: none;
     }
 
     .event-left {
@@ -810,7 +765,7 @@
     }
 
     .event-date-box {
-      width: 52px;
+      width: 50px;
       height: 58px;
       border-radius: 12px;
       display: flex;
@@ -822,34 +777,33 @@
     }
 
     .event-date-box.purple {
-      background: var(--card-purple-bg);
-      color: var(--card-purple-icon);
+      background: #F1ECFF;
+      color: #5B3CE6;
     }
 
     .event-date-box.orange {
-      background: var(--card-orange-bg);
-      color: var(--card-orange-icon);
+      background: #FFF1E4;
+      color: #F57C00;
     }
 
     .event-month {
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      line-height: 1;
+      line-height: 1.1;
     }
 
     .event-day {
       font-size: 18px;
       font-weight: 800;
-      line-height: 1.2;
-      color: var(--text-primary);
+      line-height: 1.15;
     }
 
     .event-weekday {
       font-size: 10px;
       font-weight: 600;
-      color: var(--text-secondary);
-      line-height: 1;
+      color: #6B7280;
+      line-height: 1.1;
     }
 
     .event-details {
@@ -859,8 +813,8 @@
     .event-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
+      color: #111827;
+      margin-bottom: 3px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -871,7 +825,7 @@
       flex-direction: column;
       gap: 2px;
       font-size: 11.5px;
-      color: var(--text-secondary);
+      color: #6B7280;
     }
 
     .event-meta-row {
@@ -893,32 +847,52 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--card-purple-bg);
-      color: var(--card-purple-icon);
+      background: #EFEAFF;
+      color: #5B3CE6;
     }
 
     .event-status-pill.orange {
-      background: var(--card-orange-bg);
-      color: var(--card-orange-icon);
+      background: #FFF1E4;
+      color: #F57C00;
+    }
+
+    .events-footer-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 0 4px;
+      margin-top: 4px;
+      border: none;
+      border-top: 1px solid #F1F5F9;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-purple);
+      cursor: pointer;
+    }
+
+    .events-footer-link:hover {
+      text-decoration: underline;
     }
 
     /* =====================================================================
-       EMPTY STATE & SKELETON LOADING
+       EMPTY STATE & LOADING SKELETON
        ===================================================================== */
     .empty-state-box {
       background: #FFFFFF;
-      border-radius: 20px;
-      padding: 36px 20px;
+      border-radius: 18px;
+      padding: 32px 18px;
       text-align: center;
       border: 1px dashed #CBD5E1;
     }
 
     .empty-icon-circle {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: var(--primary-indigo-soft);
-      color: var(--primary-indigo);
+      background: var(--primary-soft);
+      color: var(--primary-purple);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -935,12 +909,12 @@
     .empty-desc {
       font-size: 13px;
       color: var(--text-secondary);
-      max-width: 420px;
+      max-width: 400px;
       margin: 0 auto 16px;
     }
 
     .skeleton-card {
-      height: 124px;
+      height: 118px;
       border-radius: var(--radius-card);
       background: linear-gradient(90deg, #ECEFF5 25%, #F8FAFC 50%, #ECEFF5 75%);
       background-size: 200% 100%;
@@ -953,7 +927,7 @@
     }
 
     /* =====================================================================
-       BOTTOM NAVIGATION BAR (REPLIKASI REFERENSI)
+       BOTTOM NAVIGATION BAR (4 TAB SAMA PERSIS FOTO REFERENSI)
        ===================================================================== */
     .bottom-nav {
       position: fixed;
@@ -961,14 +935,14 @@
       left: 0;
       right: 0;
       background: #FFFFFF;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid #EDF0F5;
       box-shadow: var(--shadow-nav);
       z-index: 40;
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -985,26 +959,75 @@
       justify-content: center;
       gap: 3px;
       padding: 4px;
-      color: var(--text-secondary);
+      color: #717B8C;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      border-radius: 12px;
-      transition: var(--transition-fast);
-    }
-
-    .nav-tab:hover {
-      background: #F8FAFC;
+      border-radius: 10px;
+      transition: color 0.15s ease;
     }
 
     .nav-tab.active {
-      color: var(--primary-indigo);
+      color: var(--primary-purple);
       font-weight: 700;
     }
 
     /* =====================================================================
-       SIDEBAR DRAWER (MENU SAMPING)
+       TOMBOL, SIDEBAR DRAWER & MODAL
        ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary-purple);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(91, 60, 230, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-purple-dark);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--primary-purple);
+      border: 1px solid #DDD6FE;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1012,13 +1035,10 @@
       backdrop-filter: blur(2px);
       z-index: 60;
       display: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
     }
 
     .drawer-backdrop.open {
       display: block;
-      opacity: 1;
     }
 
     .side-drawer {
@@ -1026,15 +1046,15 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 285px;
+      width: 280px;
       max-width: 82vw;
       background: #FFFFFF;
       z-index: 70;
       transform: translateX(-100%);
-      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.26s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: 10px 0 30px rgba(15, 23, 42, 0.15);
+      box-shadow: 10px 0 30px rgba(15, 23, 42, 0.16);
     }
 
     .side-drawer.open {
@@ -1047,30 +1067,20 @@
       padding: 24px 20px;
     }
 
-    .drawer-school-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
     .drawer-body {
-      padding: 16px;
+      padding: 14px;
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .drawer-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 11px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: none;
       background: transparent;
@@ -1084,21 +1094,28 @@
     }
 
     .drawer-item:hover {
-      background: var(--primary-indigo-soft);
-      color: var(--primary-indigo);
+      background: var(--primary-soft);
+      color: var(--primary-purple);
+    }
+
+    .drawer-item.danger {
+      color: #DC2626;
+    }
+
+    .drawer-item.danger:hover {
+      background: #FEF2F2;
+      color: #B91C1C;
     }
 
     .drawer-footer {
-      padding: 16px;
+      padding: 14px;
       border-top: 1px solid var(--border-light);
       font-size: 11.5px;
       color: var(--text-muted);
       text-align: center;
     }
 
-    /* =====================================================================
-       MODAL SYSTEM (LOGIN, FORM KARTU, FORM AGENDA, KONFIRMASI)
-       ===================================================================== */
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1120,20 +1137,20 @@
       background: #FFFFFF;
       border-radius: var(--radius-modal);
       width: 100%;
-      max-width: 480px;
+      max-width: 470px;
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-      animation: modalPop 0.22s ease-out;
+      animation: modalPop 0.2s ease-out;
     }
 
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-header {
-      padding: 18px 20px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
@@ -1164,16 +1181,25 @@
     }
 
     .modal-body {
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
+    }
+
+    .modal-footer {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #F8FAFC;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .form-label {
@@ -1189,19 +1215,19 @@
 
     .form-control {
       width: 100%;
-      padding: 10px 13px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid #CBD5E1;
       font-family: inherit;
       font-size: 13.5px;
       color: var(--text-primary);
       outline: none;
-      transition: var(--transition-fast);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-control:focus {
-      border-color: var(--primary-indigo);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+      border-color: var(--primary-purple);
+      box-shadow: 0 0 0 3px rgba(91, 60, 230, 0.14);
     }
 
     .form-row-2 {
@@ -1210,28 +1236,28 @@
       gap: 12px;
     }
 
-    /* Pemilih Warna Pastel di Modal */
     .color-picker-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .color-swatch {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      border: 3px solid transparent;
+      border: 2px solid #CBD5E1;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.15s ease;
     }
 
     .color-swatch.selected {
-      border-color: var(--text-primary);
-      transform: scale(1.1);
+      transform: scale(1.12);
     }
 
-    /* Pemilih Ikon di Modal */
     .icon-picker-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -1239,7 +1265,7 @@
     }
 
     .icon-choice {
-      height: 40px;
+      height: 38px;
       border-radius: 10px;
       border: 1px solid var(--border-light);
       background: #F8FAFC;
@@ -1248,21 +1274,19 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: var(--transition-fast);
     }
 
     .icon-choice.selected {
-      background: var(--primary-indigo);
+      background: var(--primary-purple);
       color: #FFFFFF;
-      border-color: var(--primary-indigo);
+      border-color: var(--primary-purple);
     }
 
-    /* Live Preview Kartu di Modal */
     .preview-wrapper {
       background: #F8FAFC;
       border: 1px dashed #CBD5E1;
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1270,22 +1294,12 @@
     }
 
     .preview-card-box {
-      width: 150px;
+      width: 145px;
       pointer-events: none;
     }
 
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border-light);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      background: #F8FAFC;
-      border-radius: 0 0 var(--radius-modal) var(--radius-modal);
-    }
-
     .alert-box {
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 12px;
       font-size: 12.5px;
       line-height: 1.45;
@@ -1306,41 +1320,31 @@
       border: 1px solid #BFDBFE;
     }
 
-    /* =====================================================================
-       TOAST NOTIFICATION
-       ===================================================================== */
+    /* Toast */
     .toast-container {
       position: fixed;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       z-index: 100;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: calc(100vw - 36px);
+      max-width: calc(100vw - 32px);
     }
 
     .toast-item {
-      background: #1E293B;
+      background: #1A1F36;
       color: #FFFFFF;
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 11px 15px;
+      border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: toastSlide 0.25s ease-out;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      animation: modalPop 0.2s ease-out;
     }
 
     .toast-item.success { background: #065F46; }
     .toast-item.error { background: #991B1B; }
-
-    @keyframes toastSlide {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
   </style>
 </head>
 <body>
@@ -1348,275 +1352,274 @@
   <!-- =====================================================================
        1. HTML STRUCTURE
        ===================================================================== -->
-
-  <!-- Toast Notification Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- Sidebar Drawer Navigation -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="sideDrawer" class="side-drawer" aria-label="Menu Navigasi Portal">
-    <div class="drawer-header">
-      <span class="drawer-school-badge">PORTAL RESMI DIGITAL</span>
-      <h2 style="font-size: 18px; font-weight: 800;">SDN Kesilir 02</h2>
-      <p style="font-size: 12px; opacity: 0.88; margin-top: 4px;">Satu Pintu Akses Layanan & Aplikasi Sekolah</p>
-    </div>
-    <div class="drawer-body">
-      <button type="button" class="drawer-item" data-drawer-action="home">
-        <i data-lucide="home" style="width:18px;height:18px;"></i>
-        <span>Beranda Portal</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-cat="all">
-        <i data-lucide="layout-grid" style="width:18px;height:18px;"></i>
-        <span>Semua Aplikasi</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-cat="akademik">
-        <i data-lucide="graduation-cap" style="width:18px;height:18px;"></i>
-        <span>Akademik & Nilai</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-cat="absensi">
-        <i data-lucide="check-square" style="width:18px;height:18px;"></i>
-        <span>Absensi & Kehadiran</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-cat="informasi">
-        <i data-lucide="globe" style="width:18px;height:18px;"></i>
-        <span>Informasi & Web Sekolah</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-cat="administrasi">
-        <i data-lucide="folder-open" style="width:18px;height:18px;"></i>
-        <span>Administrasi Sekolah</span>
-      </button>
-      <button type="button" class="drawer-item" data-drawer-action="events">
-        <i data-lucide="calendar" style="width:18px;height:18px;"></i>
-        <span>Agenda Sekolah</span>
-      </button>
-      <hr style="border:none;border-top:1px solid #E2E8F0;margin:8px 0;" />
-      <button type="button" id="drawerAdminBtn" class="drawer-item">
-        <i data-lucide="shield-check" style="width:18px;height:18px;"></i>
-        <span id="drawerAdminText">Login Admin Sekolah</span>
-      </button>
-    </div>
-    <div class="drawer-footer">
-      &copy; <span id="currentYear"></span> Portal Web SDN Kesilir 02
-    </div>
-  </aside>
-
-  <!-- Header Gradien Melengkung -->
-  <header class="portal-header" id="topSection">
-    <div class="header-inner">
-      <div class="header-top-row">
-        <div class="header-left">
-          <button type="button" id="openDrawerBtn" class="icon-btn-header" aria-label="Buka Menu">
-            <i data-lucide="menu" style="width:20px;height:20px;"></i>
-          </button>
-          <div class="header-title-group">
-            <h1 class="portal-title">Portal SDN Kesilir 02</h1>
-          </div>
-        </div>
-        <div class="header-right">
-          <button type="button" id="headerNotifBtn" class="icon-btn-header" aria-label="Lihat Agenda Sekolah" title="Agenda Sekolah">
-            <i data-lucide="bell" style="width:19px;height:19px;"></i>
-            <span id="eventBadgeCount" class="notif-badge" style="display:none;">0</span>
-          </button>
-          <button type="button" id="headerProfileBtn" class="avatar-btn" aria-label="Akses Admin" title="Login / Status Admin">
-            <span id="avatarIconWrap" class="avatar-icon-wrap">
-              <i data-lucide="lock" style="width:18px;height:18px;"></i>
-            </span>
-            <span id="adminStatusDot" class="avatar-status-dot"></span>
-          </button>
-        </div>
-      </div>
-
-      <div class="portal-greeting">
-        <div class="greeting-main">
-          <span id="greetingTitle">Halo, Warga SDN Kesilir 02</span>
-          <span aria-hidden="true">👋</span>
-        </div>
-        <p class="greeting-sub">Pilih kartu layanan di bawah untuk membuka aplikasi sekolah</p>
-      </div>
-    </div>
-  </header>
-
-  <!-- Konten Utama -->
-  <main class="main-content">
-    <!-- Floating Search Bar -->
-    <div class="search-wrapper">
-      <div class="search-box">
-        <span class="search-icon">
-          <i data-lucide="search" style="width:20px;height:20px;"></i>
-        </span>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Cari web sekolah, nilai, absen, dll..."
-          autocomplete="off"
-        />
-        <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Hapus pencarian">
-          <i data-lucide="x" style="width:14px;height:14px;"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Admin Control Bar (Muncul Hanya Jika Admin Login) -->
-    <section id="adminBar" class="admin-bar" aria-label="Panel Kontrol Admin">
-      <div class="admin-bar-info">
-        <span class="admin-badge-pill">
-          <i data-lucide="shield-check" style="width:13px;height:13px;"></i>
-          Mode Admin
-        </span>
-        <span id="adminEmailDisplay" class="admin-email-text">admin@sdnkesilir02.sch.id</span>
-      </div>
-      <div class="admin-bar-actions">
-        <button type="button" id="btnOpenAddApp" class="btn btn-primary">
-          <i data-lucide="plus" style="width:16px;height:16px;"></i>
-          Tambah Aplikasi
-        </button>
-        <button type="button" id="btnOpenAddEvent" class="btn btn-secondary">
-          <i data-lucide="calendar-plus" style="width:16px;height:16px;"></i>
-          Tambah Agenda
-        </button>
-        <button type="button" id="btnLogoutAdmin" class="btn btn-danger">
-          <i data-lucide="log-out" style="width:15px;height:15px;"></i>
-          Keluar
-        </button>
-      </div>
-    </section>
-
-    <!-- Filter Kategori -->
-    <nav class="category-bar" id="categoryBar" aria-label="Filter Kategori Aplikasi">
-      <button type="button" class="cat-pill active" data-category="all">Semua</button>
-      <button type="button" class="cat-pill" data-category="informasi">Web & Informasi</button>
-      <button type="button" class="cat-pill" data-category="akademik">Nilai & Akademik</button>
-      <button type="button" class="cat-pill" data-category="absensi">Absensi</button>
-      <button type="button" class="cat-pill" data-category="administrasi">Administrasi</button>
-    </nav>
-
-    <!-- Bagian Grid Kartu Aplikasi (Quick Access) -->
-    <section class="section-block" aria-labelledby="quickAccessHeading">
-      <div class="section-header">
-        <h2 class="section-title" id="quickAccessHeading">
-          Akses Cepat
-          <span id="appsCountChip" class="count-chip">0</span>
-        </h2>
-        <button type="button" id="resetFilterBtn" class="section-link-btn" style="display:none;">
-          Tampilkan Semua
-        </button>
-      </div>
-
-      <!-- Container Kartu Aplikasi -->
-      <div id="appsGridContainer" class="apps-grid">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </div>
-
-      <!-- Empty State Aplikasi -->
-      <div id="appsEmptyState" class="empty-state-box" style="display:none;">
-        <div class="empty-icon-circle">
-          <i data-lucide="layout-grid" style="width:26px;height:26px;"></i>
-        </div>
-        <h3 id="emptyAppsTitle" class="empty-title">Belum Ada Kartu Aplikasi</h3>
-        <p id="emptyAppsDesc" class="empty-desc">
-          Admin SDN Kesilir 02 belum menambahkan tautan aplikasi ke dalam portal ini.
-        </p>
-        <div id="emptyAdminActions" style="display:none; justify-content:center; gap:10px; flex-wrap:wrap;">
-          <button type="button" id="btnEmptyAddApp" class="btn btn-primary">
-            <i data-lucide="plus" style="width:16px;height:16px;"></i>
-            Tambah Kartu Aplikasi
-          </button>
-          <button type="button" id="btnSeedStarterApps" class="btn btn-secondary">
-            <i data-lucide="sparkles" style="width:16px;height:16px;"></i>
-            Muat Paket Kartu Awal Sekolah
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bagian Agenda Sekolah (Upcoming Events) -->
-    <section class="section-block" id="eventsSection" aria-labelledby="eventsHeading" style="margin-top: 26px;">
-      <div class="section-header">
-        <h2 class="section-title" id="eventsHeading">
-          Agenda Sekolah
-          <span id="eventsCountChip" class="count-chip">0</span>
-        </h2>
-        <button type="button" id="btnSectionAddEvent" class="section-link-btn" style="display:none;">
-          + Tambah Agenda
-        </button>
-      </div>
-
-      <div class="events-container">
-        <div id="eventsListContainer" class="event-list"></div>
-        <div id="eventsEmptyState" style="text-align:center; padding: 18px 10px; color: var(--text-secondary); font-size: 13px; display:none;">
-          Belum ada agenda kegiatan sekolah yang dijadwalkan.
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Navigation Bar -->
-  <nav class="bottom-nav" aria-label="Navigasi Utama Bawah">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-tab active" data-nav="home">
-        <i data-lucide="home" style="width:20px;height:20px;"></i>
-        <span>Beranda</span>
-      </button>
-      <button type="button" class="nav-tab" data-nav="search">
-        <i data-lucide="search" style="width:20px;height:20px;"></i>
-        <span>Cari</span>
-      </button>
-      <button type="button" class="nav-tab" data-nav="events">
-        <i data-lucide="calendar" style="width:20px;height:20px;"></i>
-        <span>Agenda</span>
-      </button>
-      <button type="button" class="nav-tab" data-nav="admin">
-        <i data-lucide="shield" style="width:20px;height:20px;"></i>
-        <span id="bottomAdminLabel">Admin</span>
-      </button>
-    </div>
-  </nav>
-
   <!-- =====================================================================
-       MODAL 1: LOGIN ADMIN SEKOLAH
+       A. GERBANG LOGIN KHUSUS ADMIN (MENGUNCI SELURUH WEB SEBELUM LOGIN)
        ===================================================================== -->
-  <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal-card" style="max-width: 410px;">
-      <div class="modal-header">
-        <h3 class="modal-title" id="loginModalTitle">Login Admin SDN Kesilir 02</h3>
-        <button type="button" class="modal-close-btn" data-close-modal="loginModal" aria-label="Tutup">
-          <i data-lucide="x" style="width:16px;height:16px;"></i>
-        </button>
+  <section id="adminLoginGate" class="login-gate" aria-label="Halaman Login Khusus Admin">
+    <div class="login-box">
+      <div class="login-brand">
+        <div class="login-logo-circle">
+          <i data-lucide="shield-check" style="width:30px;height:30px;"></i>
+        </div>
+        <h1>Portal SDN Kesilir 02</h1>
+        <p>Web Penghubung Aplikasi Internal Sekolah</p>
+        <div class="login-restricted-pill">
+          <i data-lucide="lock" style="width:12px;height:12px;"></i>
+          Khusus Akses Admin Saja
+        </div>
       </div>
-      <form id="loginForm">
-        <div class="modal-body">
-          <p style="font-size: 13px; color: var(--text-secondary);">
-            Masuk menggunakan akun Admin sekolah untuk menambah, mengubah, atau menghapus kartu aplikasi.
-          </p>
-          <div id="loginAlert" class="alert-box"></div>
-          <div class="form-group">
-            <label class="form-label" for="loginEmail">Email Admin</label>
-            <input type="email" id="loginEmail" class="form-control" placeholder="admin@sdnkesilir02.sch.id" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="loginPassword">Kata Sandi</label>
-            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan kata sandi" required />
-          </div>
+
+      <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div id="loginAlert" class="alert-box"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginUsername">Username</label>
+          <input
+            type="text"
+            id="loginUsername"
+            class="form-control"
+            placeholder="Masukkan username (admin)"
+            autocomplete="username"
+            required
+          />
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" data-close-modal="loginModal">Batal</button>
-          <button type="submit" id="btnSubmitLogin" class="btn btn-primary">
-            <i data-lucide="log-in" style="width:16px;height:16px;"></i>
-            Masuk Admin
-          </button>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            class="form-control"
+            placeholder="Masukkan password (admin)"
+            autocomplete="current-password"
+            required
+          />
         </div>
+
+        <button type="submit" id="btnSubmitLogin" class="btn btn-primary btn-full" style="margin-top:4px;">
+          <i data-lucide="log-in" style="width:17px;height:17px;"></i>
+          Masuk ke Portal Admin
+        </button>
       </form>
     </div>
+  </section>
+
+  <!-- =====================================================================
+       B. HALAMAN UTAMA PORTAL (TERBUKA HANYA SETELAH ADMIN LOGIN)
+       ===================================================================== -->
+  <div id="portalApp" class="portal-app">
+
+    <!-- Sidebar Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="sideDrawer" class="side-drawer" aria-label="Menu Admin Portal">
+      <div class="drawer-header">
+        <span style="display:inline-block;font-size:10.5px;font-weight:700;background:rgba(255,255,255,0.2);padding:3px 9px;border-radius:999px;margin-bottom:8px;">
+          AKSES KHUSUS ADMIN
+        </span>
+        <h2 style="font-size:18px;font-weight:800;">Portal SDN Kesilir 02</h2>
+        <p style="font-size:12px;opacity:0.88;margin-top:3px;">Pengelola Daftar Aplikasi Sekolah</p>
+      </div>
+      <div class="drawer-body">
+        <button type="button" class="drawer-item" id="drawerAddAppBtn">
+          <i data-lucide="plus-circle" style="width:18px;height:18px;"></i>
+          <span>Tambah Kartu Aplikasi</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerManageModeBtn">
+          <i data-lucide="pencil" style="width:18px;height:18px;"></i>
+          <span>Mode Edit / Hapus Kartu</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerAddEventBtn">
+          <i data-lucide="calendar-plus" style="width:18px;height:18px;"></i>
+          <span>Tambah Agenda Sekolah</span>
+        </button>
+        <hr style="border:none;border-top:1px solid #E8ECF4;margin:8px 0;" />
+        <button type="button" class="drawer-item" data-drawer-cat="all">
+          <i data-lucide="layout-grid" style="width:18px;height:18px;"></i>
+          <span>Semua Aplikasi</span>
+        </button>
+        <button type="button" class="drawer-item" data-drawer-cat="informasi">
+          <i data-lucide="globe" style="width:18px;height:18px;"></i>
+          <span>Web & Informasi</span>
+        </button>
+        <button type="button" class="drawer-item" data-drawer-cat="akademik">
+          <i data-lucide="graduation-cap" style="width:18px;height:18px;"></i>
+          <span>Nilai & Akademik</span>
+        </button>
+        <button type="button" class="drawer-item" data-drawer-cat="absensi">
+          <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+          <span>Absensi & Kehadiran</span>
+        </button>
+        <button type="button" class="drawer-item" data-drawer-cat="administrasi">
+          <i data-lucide="folder-open" style="width:18px;height:18px;"></i>
+          <span>Administrasi</span>
+        </button>
+        <hr style="border:none;border-top:1px solid #E8ECF4;margin:8px 0;" />
+        <button type="button" class="drawer-item danger" id="drawerLogoutBtn">
+          <i data-lucide="log-out" style="width:18px;height:18px;"></i>
+          <span>Keluar (Kunci Portal)</span>
+        </button>
+      </div>
+      <div class="drawer-footer">
+        &copy; <span id="currentYear"></span> Portal Admin SDN Kesilir 02
+      </div>
+    </aside>
+
+    <!-- Header Gradien Melengkung (Identik Foto Referensi) -->
+    <header class="portal-header">
+      <div class="header-inner">
+        <div class="header-left-wrap">
+          <button type="button" id="openDrawerBtn" class="hamburger-btn" aria-label="Buka Menu">
+            <i data-lucide="menu" style="width:23px;height:23px;"></i>
+          </button>
+          <div class="header-text-block">
+            <h1 class="portal-title">Portal SDN Kesilir 02</h1>
+            <div class="greeting-main">
+              <span>Halo, Admin</span>
+              <span aria-hidden="true">👋</span>
+            </div>
+            <p class="greeting-sub">Semoga harimu menyenangkan!</p>
+          </div>
+        </div>
+
+        <div class="header-right-wrap">
+          <button type="button" id="headerNotifBtn" class="notif-btn" aria-label="Agenda Sekolah" title="Agenda Sekolah">
+            <i data-lucide="bell" style="width:21px;height:21px;"></i>
+            <span id="eventBadgeCount" class="notif-badge" style="display:none;">0</span>
+          </button>
+          <button type="button" id="headerAvatarBtn" class="avatar-circle-btn" aria-label="Keluar Admin" title="Klik untuk Keluar / Kunci Portal">
+            <!-- Ilustrasi Avatar Profil Bergaya Foto Referensi -->
+            <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+              <circle cx="32" cy="32" r="32" fill="#E8F0FE" />
+              <path d="M12 60c2-11 10-16 20-16s18 5 20 16" fill="#232B3A" />
+              <path d="M27 44l5 7 5-7z" fill="#FFFFFF" />
+              <rect x="27" y="36" width="10" height="10" rx="4" fill="#F6C6A5" />
+              <circle cx="32" cy="28" r="12" fill="#FAD2B4" />
+              <path d="M20 26c0-8 5-13 12-13s12 5 12 13c-2-3-5-5-12-5s-10 2-12 5z" fill="#2B2118" />
+              <circle cx="28" cy="28" r="1.4" fill="#1F2937" />
+              <circle cx="36" cy="28" r="1.4" fill="#1F2937" />
+              <path d="M29 33c1.8 1.6 4.2 1.6 6 0" stroke="#9A5B3E" stroke-width="1.6" stroke-linecap="round" fill="none" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+      <!-- Floating Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <span class="search-icon">
+            <i data-lucide="search" style="width:19px;height:19px;"></i>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari aplikasi apa saja..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Hapus pencarian">
+            <i data-lucide="x" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian Akses Cepat (Quick Access Grid) -->
+      <section class="section-block" aria-labelledby="quickAccessHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="quickAccessHeading">Akses Cepat</h2>
+          <div class="section-actions">
+            <button type="button" id="btnToggleManageMode" class="edit-mode-toggle" title="Aktifkan tombol edit & hapus di setiap kartu">
+              <i data-lucide="pencil" style="width:12px;height:12px;"></i>
+              <span id="manageModeText">Edit</span>
+            </button>
+            <button type="button" id="btnOpenAddApp" class="section-link-btn">
+              + Tambah
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Pastel 3 Kolom -->
+        <div id="appsGridContainer" class="apps-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="appsEmptyState" class="empty-state-box" style="display:none;">
+          <div class="empty-icon-circle">
+            <i data-lucide="layout-grid" style="width:24px;height:24px;"></i>
+          </div>
+          <h3 id="emptyAppsTitle" class="empty-title">Belum Ada Kartu Aplikasi</h3>
+          <p id="emptyAppsDesc" class="empty-desc">
+            Tambahkan nama dan link web aplikasi SDN Kesilir 02 agar otomatis muncul menjadi kartu pastel.
+          </p>
+          <div id="emptyAdminActions" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnEmptyAddApp" class="btn btn-primary">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              Tambah Kartu Baru
+            </button>
+            <button type="button" id="btnSeedStarterApps" class="btn btn-secondary">
+              <i data-lucide="sparkles" style="width:16px;height:16px;"></i>
+              Muat 12 Kartu Sekolah (Siap Edit)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian Agenda Sekolah (Upcoming Events - Sama Persis Foto Referensi) -->
+      <section class="section-block" id="eventsSection" aria-labelledby="eventsHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="eventsHeading">Agenda Sekolah</h2>
+          <button type="button" id="btnOpenAddEvent" class="section-link-btn">
+            + Tambah Agenda
+          </button>
+        </div>
+
+        <div class="events-card-box">
+          <div id="eventsListContainer" class="event-list"></div>
+          <div id="eventsEmptyState" style="text-align:center;padding:18px 8px;color:var(--text-secondary);font-size:13px;display:none;">
+            Belum ada agenda sekolah. Klik <strong>+ Tambah Agenda</strong> untuk membuat jadwal.
+          </div>
+          <button type="button" id="btnViewAllEvents" class="events-footer-link" style="display:none;">
+            Lihat Semua Agenda
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tab Identik Referensi) -->
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-tab active" data-nav="home">
+          <i data-lucide="home" style="width:20px;height:20px;"></i>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="events">
+          <i data-lucide="calendar" style="width:20px;height:20px;"></i>
+          <span>Agenda</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="add">
+          <i data-lucide="plus-square" style="width:20px;height:20px;"></i>
+          <span>Tambah</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="more">
+          <i data-lucide="layout-grid" style="width:20px;height:20px;"></i>
+          <span>Lainnya</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <!-- =====================================================================
-       MODAL 2: TAMBAH / EDIT KARTU APLIKASI
+       MODAL 1: TAMBAH / EDIT KARTU APLIKASI
        ===================================================================== -->
   <div id="appFormModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="appFormModalTitle">
     <div class="modal-card">
@@ -1629,10 +1632,9 @@
       <form id="appForm">
         <input type="hidden" id="appDocId" />
         <div class="modal-body">
-          <!-- Live Preview Kartu -->
           <div class="preview-wrapper">
-            <span style="font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.04em;">
-              Pratinjau Tampilan Kartu
+            <span style="font-size:10.5px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.04em;">
+              Pratinjau Kartu
             </span>
             <div id="liveCardPreview" class="preview-card-box"></div>
           </div>
@@ -1641,12 +1643,12 @@
 
           <div class="form-group">
             <label class="form-label" for="appTitle">Nama Aplikasi *</label>
-            <input type="text" id="appTitle" class="form-control" maxlength="40" placeholder="Contoh: Web Sekolah, E-Rapor Nilai, Absensi" required />
+            <input type="text" id="appTitle" class="form-control" maxlength="40" placeholder="Contoh: Web Sekolah, Nilai, Absensi" required />
           </div>
 
           <div class="form-group">
             <label class="form-label" for="appSubtitle">Keterangan Singkat *</label>
-            <input type="text" id="appSubtitle" class="form-control" maxlength="60" placeholder="Contoh: Portal profil & berita sekolah" required />
+            <input type="text" id="appSubtitle" class="form-control" maxlength="60" placeholder="Contoh: Cek kehadiran harian" required />
           </div>
 
           <div class="form-group">
@@ -1666,7 +1668,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="appBadge">Label Badge (Opsional)</label>
+              <label class="form-label" for="appBadge">Badge (Opsional)</label>
               <input type="text" id="appBadge" class="form-control" maxlength="10" placeholder="Kosong / BARU" />
             </div>
           </div>
@@ -1677,19 +1679,19 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Pilih Warna Pastel Kartu</label>
+            <label class="form-label">Warna Pastel Kartu</label>
             <div id="colorPickerGrid" class="color-picker-grid"></div>
           </div>
 
           <div class="form-group">
-            <label class="form-label">Pilih Ikon Aplikasi</label>
+            <label class="form-label">Ikon Kartu</label>
             <div id="iconPickerGrid" class="icon-picker-grid"></div>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="appFormModal">Batal</button>
           <button type="submit" id="btnSaveApp" class="btn btn-primary">
-            <i data-lucide="save" style="width:16px;height:16px;"></i>
+            <i data-lucide="save" style="width:15px;height:15px;"></i>
             Simpan Kartu
           </button>
         </div>
@@ -1698,10 +1700,10 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 3: TAMBAH / EDIT AGENDA SEKOLAH
+       MODAL 2: TAMBAH / EDIT AGENDA SEKOLAH
        ===================================================================== -->
   <div id="eventFormModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="eventFormModalTitle">
-    <div class="modal-card" style="max-width: 440px;">
+    <div class="modal-card" style="max-width:430px;">
       <div class="modal-header">
         <h3 class="modal-title" id="eventFormModalTitle">Tambah Agenda Sekolah</h3>
         <button type="button" class="modal-close-btn" data-close-modal="eventFormModal" aria-label="Tutup">
@@ -1714,7 +1716,7 @@
           <div id="eventFormAlert" class="alert-box"></div>
           <div class="form-group">
             <label class="form-label" for="eventTitle">Nama Kegiatan *</label>
-            <input type="text" id="eventTitle" class="form-control" maxlength="60" placeholder="Contoh: Rapat Wali Murid / Ujian Semester" required />
+            <input type="text" id="eventTitle" class="form-control" maxlength="60" placeholder="Contoh: Rapat Wali Murid" required />
           </div>
           <div class="form-row-2">
             <div class="form-group">
@@ -1740,7 +1742,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="eventColor">Warna Kotak Tanggal</label>
+              <label class="form-label" for="eventColor">Warna Tanggal</label>
               <select id="eventColor" class="form-control">
                 <option value="purple">Ungu Pastel</option>
                 <option value="orange">Oranye Pastel</option>
@@ -1757,10 +1759,10 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4: KONFIRMASI HAPUS
+       MODAL 3: KONFIRMASI HAPUS
        ===================================================================== -->
   <div id="confirmDeleteModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
-    <div class="modal-card" style="max-width: 380px;">
+    <div class="modal-card" style="max-width:370px;">
       <div class="modal-header">
         <h3 class="modal-title" id="deleteModalTitle">Konfirmasi Hapus</h3>
         <button type="button" class="modal-close-btn" data-close-modal="confirmDeleteModal" aria-label="Tutup">
@@ -1768,8 +1770,8 @@
         </button>
       </div>
       <div class="modal-body">
-        <p id="deleteConfirmMessage" style="font-size: 13.5px; color: var(--text-secondary);">
-          Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.
+        <p id="deleteConfirmMessage" style="font-size:13.5px;color:var(--text-secondary);">
+          Yakin ingin menghapus data ini?
         </p>
       </div>
       <div class="modal-footer">
@@ -1780,7 +1782,7 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT MODULAR (FIREBASE v10+ & APPLICATION LOGIC)
+       JAVASCRIPT MODULAR (FIREBASE AUTH + FIRESTORE ADMIN-ONLY)
        ===================================================================== -->
   <script type="module">
     /* ===================================================================
@@ -1791,6 +1793,7 @@
     import {
       getAuth,
       signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1798,7 +1801,6 @@
       getFirestore,
       collection,
       doc,
-      getDoc,
       addDoc,
       updateDoc,
       deleteDoc,
@@ -1821,52 +1823,60 @@
 
     const app = initializeApp(firebaseConfig);
     isAnalyticsSupported()
-      .then((supported) => {
-        if (supported) getAnalytics(app);
-      })
+      .then((supported) => { if (supported) getAnalytics(app); })
       .catch(() => {});
 
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    /* Pemetaan Login Langsung Admin (user: admin, pass: admin) ke Firebase Auth */
+    const ADMIN_AUTH_EMAIL = "admin@sdnkesilir02.sch.id";
+    const ADMIN_AUTH_SECRET = "SDNKesilir02#Admin2026";
+
     /* ===================================================================
        6. GOOGLE DRIVE INTEGRATION
-       Catatan: Tidak diaktifkan sesuai PRD Bab 1 & Bab 6 (Portal penghubung
-       tautan URL langsung tanpa penyimpanan file).
+       Tidak digunakan (Portal penghubung link URL aplikasi).
        =================================================================== */
 
     /* ===================================================================
        7. APPLICATION STATE
        =================================================================== */
     const COLOR_THEMES = [
-      { id: "purple", label: "Ungu", bg: "#F3EFFE", iconBg: "#5B46F6" },
-      { id: "orange", label: "Oranye", bg: "#FFF3E8", iconBg: "#F97316" },
-      { id: "blue",   label: "Biru",   bg: "#EBF5FF", iconBg: "#2563EB" },
-      { id: "green",  label: "Hijau",  bg: "#E8F8F2", iconBg: "#10B981" },
-      { id: "pink",   label: "Merah Muda", bg: "#FDECEF", iconBg: "#EC4899" },
-      { id: "yellow", label: "Kuning", bg: "#FEF8E6", iconBg: "#F59E0B" },
-      { id: "teal",   label: "Toska",  bg: "#E6F7F5", iconBg: "#0D9488" }
+      { id: "purple", label: "Ungu",       bg: "#F3EEFF", iconBg: "#5B3CE6" },
+      { id: "orange", label: "Oranye",     bg: "#FFF1E4", iconBg: "#F57C00" },
+      { id: "blue",   label: "Biru Langit",bg: "#EBF4FF", iconBg: "#2B7DE9" },
+      { id: "green",  label: "Hijau Mint", bg: "#E7F8F0", iconBg: "#00A86B" },
+      { id: "pink",   label: "Pink",       bg: "#FDEBF3", iconBg: "#EC407A" },
+      { id: "yellow", label: "Kuning",     bg: "#FFF8E1", iconBg: "#F4B400" },
+      { id: "cobalt", label: "Biru Cerah", bg: "#EBF1FF", iconBg: "#1E64E8" },
+      { id: "teal",   label: "Toska",      bg: "#E5F7F5", iconBg: "#00A99D" },
+      { id: "lime",   label: "Hijau Lime", bg: "#ECF9EA", iconBg: "#43B049" },
+      { id: "sky",    label: "Biru Muda",  bg: "#ECF4FD", iconBg: "#4A90E2" }
     ];
 
     const ICON_OPTIONS = [
-      "globe", "graduation-cap", "check-square", "bar-chart-3",
-      "users", "book-open", "calendar", "file-text",
-      "award", "message-square", "image", "wallet",
-      "bell", "clipboard-list", "folder-open", "link"
+      "user", "calendar", "users", "clipboard-check",
+      "message-circle", "bar-chart-2", "image", "dollar-sign",
+      "file-text", "book-open", "file-check-2", "library",
+      "globe", "graduation-cap", "folder-open", "link",
+      "award", "bell"
     ];
 
     const state = {
       user: null,
       isAdmin: false,
-      adminProfile: null,
       applications: [],
       events: [],
       selectedCategory: "all",
       searchQuery: "",
+      manageMode: false,
+      showAllEvents: false,
       isLoadingApps: true,
       selectedColor: "purple",
       selectedIcon: "globe",
-      pendingDelete: null // { type: 'app' | 'event', id: string, title: string }
+      pendingDelete: null,
+      unsubApps: null,
+      unsubEvents: null
     };
 
     /* ===================================================================
@@ -1888,18 +1898,18 @@
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = "0";
-        toast.style.transition = "opacity 0.25s ease";
-        setTimeout(() => toast.remove(), 260);
-      }, 3200);
+        toast.style.transition = "opacity 0.22s ease";
+        setTimeout(() => toast.remove(), 240);
+      }, 3000);
     }
 
-    function openModal(modalId) {
-      const el = document.getElementById(modalId);
+    function openModal(id) {
+      const el = document.getElementById(id);
       if (el) el.classList.add("open");
     }
 
-    function closeModal(modalId) {
-      const el = document.getElementById(modalId);
+    function closeModal(id) {
+      const el = document.getElementById(id);
       if (el) el.classList.remove("open");
     }
 
@@ -1916,13 +1926,13 @@
         ? `<span class="app-card-badge">${escapeHtml(item.badge)}</span>`
         : "";
 
-      const adminControlsHtml = (!isPreview && state.isAdmin)
+      const adminControlsHtml = !isPreview
         ? `<div class="card-admin-controls">
              <button type="button" class="mini-action-btn edit" data-action="edit-app" data-id="${escapeHtml(item.id)}" title="Edit Kartu" aria-label="Edit Kartu">
-               <i data-lucide="pencil" style="width:13px;height:13px;"></i>
+               <i data-lucide="pencil" style="width:12px;height:12px;"></i>
              </button>
              <button type="button" class="mini-action-btn delete" data-action="delete-app" data-id="${escapeHtml(item.id)}" title="Hapus Kartu" aria-label="Hapus Kartu">
-               <i data-lucide="trash-2" style="width:13px;height:13px;"></i>
+               <i data-lucide="trash-2" style="width:12px;height:12px;"></i>
              </button>
            </div>`
         : "";
@@ -1932,16 +1942,16 @@
           ${adminControlsHtml}
           <div class="app-card-top">
             <div class="app-card-icon">
-              <i data-lucide="${iconName}" style="width:20px;height:20px;"></i>
+              <i data-lucide="${iconName}" style="width:19px;height:19px;"></i>
             </div>
-            ${!state.isAdmin || isPreview ? badgeHtml : ""}
+            ${badgeHtml}
           </div>
           <div class="app-card-body">
             <div class="app-card-title">${escapeHtml(item.title || "Nama Aplikasi")}</div>
             <div class="app-card-footer">
               <div class="app-card-subtitle">${escapeHtml(item.subtitle || "Keterangan singkat")}</div>
               <span class="app-card-arrow">
-                <i data-lucide="chevron-right" style="width:15px;height:15px;"></i>
+                <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
               </span>
             </div>
           </div>
@@ -1954,11 +1964,11 @@
       const emptyState = document.getElementById("appsEmptyState");
       const emptyTitle = document.getElementById("emptyAppsTitle");
       const emptyDesc = document.getElementById("emptyAppsDesc");
-      const emptyAdminActions = document.getElementById("emptyAdminActions");
-      const countChip = document.getElementById("appsCountChip");
-      const resetFilterBtn = document.getElementById("resetFilterBtn");
+      const emptyActions = document.getElementById("emptyAdminActions");
 
       if (!grid || state.isLoadingApps) return;
+
+      grid.classList.toggle("manage-mode", state.manageMode);
 
       const keyword = state.searchQuery.trim().toLowerCase();
       const filtered = state.applications.filter(appItem => {
@@ -1970,24 +1980,19 @@
         return matchCat && matchSearch;
       });
 
-      countChip.textContent = filtered.length;
-      const isFiltered = state.selectedCategory !== "all" || keyword.length > 0;
-      resetFilterBtn.style.display = isFiltered ? "inline-flex" : "none";
-
       if (filtered.length === 0) {
         grid.style.display = "none";
         emptyState.style.display = "block";
 
         if (state.applications.length === 0) {
           emptyTitle.textContent = "Belum Ada Kartu Aplikasi";
-          emptyDesc.textContent = state.isAdmin
-            ? "Silakan tambahkan kartu aplikasi pertama SDN Kesilir 02 (Web Sekolah, Nilai, Absensi, dll.)."
-            : "Admin SDN Kesilir 02 belum menambahkan daftar aplikasi ke dalam portal ini.";
-          emptyAdminActions.style.display = state.isAdmin ? "flex" : "none";
+          emptyDesc.textContent =
+            "Tambahkan nama dan link aplikasi SDN Kesilir 02, atau muat 12 kartu bawaan yang bisa langsung diedit tautannya.";
+          emptyActions.style.display = "flex";
         } else {
           emptyTitle.textContent = "Aplikasi Tidak Ditemukan";
-          emptyDesc.textContent = "Tidak ada kartu aplikasi yang cocok dengan pencarian atau kategori yang dipilih.";
-          emptyAdminActions.style.display = "none";
+          emptyDesc.textContent = "Tidak ada kartu aplikasi yang cocok dengan pencarian Anda.";
+          emptyActions.style.display = "none";
         }
       } else {
         emptyState.style.display = "none";
@@ -2015,11 +2020,10 @@
     function renderEvents() {
       const list = document.getElementById("eventsListContainer");
       const empty = document.getElementById("eventsEmptyState");
-      const countChip = document.getElementById("eventsCountChip");
+      const viewAllBtn = document.getElementById("btnViewAllEvents");
       const badgeNotif = document.getElementById("eventBadgeCount");
       if (!list) return;
 
-      countChip.textContent = state.events.length;
       if (state.events.length > 0) {
         badgeNotif.style.display = "flex";
         badgeNotif.textContent = state.events.length;
@@ -2030,14 +2034,26 @@
       if (state.events.length === 0) {
         list.innerHTML = "";
         empty.style.display = "block";
+        viewAllBtn.style.display = "none";
         return;
       }
 
       empty.style.display = "none";
-      list.innerHTML = state.events.map(ev => {
+      const displayed = state.showAllEvents ? state.events : state.events.slice(0, 2);
+
+      if (state.events.length > 2) {
+        viewAllBtn.style.display = "block";
+        viewAllBtn.textContent = state.showAllEvents
+          ? "Tampilkan Lebih Sedikit"
+          : `Lihat Semua Agenda (${state.events.length})`;
+      } else {
+        viewAllBtn.style.display = "none";
+      }
+
+      list.innerHTML = displayed.map(ev => {
         const d = formatIndonesianDateParts(ev.date);
         const colorCls = ev.colorTheme === "orange" ? "orange" : "purple";
-        const adminBtns = state.isAdmin
+        const adminBtns = state.manageMode
           ? `<div style="display:flex;gap:4px;">
                <button type="button" class="mini-action-btn edit" data-action="edit-event" data-id="${escapeHtml(ev.id)}" title="Edit Agenda">
                  <i data-lucide="pencil" style="width:12px;height:12px;"></i>
@@ -2081,43 +2097,15 @@
       refreshIcons();
     }
 
-    function updateAdminUI() {
-      const adminBar = document.getElementById("adminBar");
-      const statusDot = document.getElementById("adminStatusDot");
-      const avatarIconWrap = document.getElementById("avatarIconWrap");
-      const drawerAdminText = document.getElementById("drawerAdminText");
-      const bottomAdminLabel = document.getElementById("bottomAdminLabel");
-      const btnSectionAddEvent = document.getElementById("btnSectionAddEvent");
-      const adminEmailDisplay = document.getElementById("adminEmailDisplay");
-
-      if (!adminBar) return;
-
-      if (state.isAdmin && state.user) {
-        adminBar.classList.add("active");
-        statusDot.classList.add("online");
-        if (avatarIconWrap) {
-          avatarIconWrap.innerHTML = '<i data-lucide="shield-check" style="width:18px;height:18px;"></i>';
-        }
-        drawerAdminText.textContent = "Keluar Mode Admin";
-        bottomAdminLabel.textContent = "Admin Aktif";
-        btnSectionAddEvent.style.display = "inline-flex";
-        adminEmailDisplay.textContent = state.adminProfile?.name
-          ? `${state.adminProfile.name} (${state.user.email})`
-          : state.user.email;
-      } else {
-        adminBar.classList.remove("active");
-        statusDot.classList.remove("online");
-        if (avatarIconWrap) {
-          avatarIconWrap.innerHTML = '<i data-lucide="lock" style="width:18px;height:18px;"></i>';
-        }
-        drawerAdminText.textContent = "Login Admin Sekolah";
-        bottomAdminLabel.textContent = "Admin";
-        btnSectionAddEvent.style.display = "none";
+    function updateManageModeUI() {
+      const btn = document.getElementById("btnToggleManageMode");
+      const txt = document.getElementById("manageModeText");
+      if (btn && txt) {
+        btn.classList.toggle("active", state.manageMode);
+        txt.textContent = state.manageMode ? "Selesai" : "Edit";
       }
-
       renderApplications();
       renderEvents();
-      refreshIcons();
     }
 
     function initModalPickers() {
@@ -2128,7 +2116,7 @@
           data-pick-color="${c.id}"
           style="background:${c.bg}; border-color:${c.id === state.selectedColor ? c.iconBg : "#CBD5E1"};"
           title="${c.label}">
-          <span style="display:block;width:14px;height:14px;border-radius:50%;background:${c.iconBg};margin:auto;"></span>
+          <span style="display:block;width:13px;height:13px;border-radius:50%;background:${c.iconBg};"></span>
         </button>
       `).join("");
 
@@ -2138,7 +2126,7 @@
           class="icon-choice ${ic === state.selectedIcon ? "selected" : ""}"
           data-pick-icon="${ic}"
           title="${ic}">
-          <i data-lucide="${ic}" style="width:18px;height:18px;"></i>
+          <i data-lucide="${ic}" style="width:17px;height:17px;"></i>
         </button>
       `).join("");
 
@@ -2161,50 +2149,114 @@
     }
 
     /* ===================================================================
-       4. AUTHENTICATION (FIREBASE AUTH & ADMIN WHITELIST CHECK)
+       4. AUTHENTICATION (KHUSUS ADMIN: USER admin / PASS admin)
        =================================================================== */
-    async function verifyAdminAccess(user) {
-      if (!user) {
-        state.user = null;
-        state.isAdmin = false;
-        state.adminProfile = null;
-        updateAdminUI();
-        return false;
+    function unlockAdminPortal(user) {
+      state.user = user;
+      state.isAdmin = true;
+      document.getElementById("adminLoginGate").classList.add("hidden");
+      document.getElementById("portalApp").classList.add("unlocked");
+      subscribeToPortalData();
+      refreshIcons();
+    }
+
+    function lockAdminPortal() {
+      unsubscribePortalData();
+      state.user = null;
+      state.isAdmin = false;
+      state.applications = [];
+      state.events = [];
+      state.manageMode = false;
+      state.isLoadingApps = true;
+
+      document.getElementById("portalApp").classList.remove("unlocked");
+      document.getElementById("adminLoginGate").classList.remove("hidden");
+      toggleDrawer(false);
+      refreshIcons();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const alertBox = document.getElementById("loginAlert");
+      const submitBtn = document.getElementById("btnSubmitLogin");
+
+      alertBox.className = "alert-box";
+
+      if (username !== "admin" || password !== "admin") {
+        alertBox.textContent = "Akses ditolak. Username atau password salah (khusus Admin).";
+        alertBox.className = "alert-box error";
+        return;
       }
 
-      try {
-        const adminRef = doc(db, "admins", user.uid);
-        const adminSnap = await getDoc(adminRef);
+      submitBtn.disabled = true;
 
-        if (adminSnap.exists()) {
-          state.user = user;
-          state.isAdmin = true;
-          state.adminProfile = adminSnap.data();
-          updateAdminUI();
-          return true;
+      try {
+        await signInWithEmailAndPassword(auth, ADMIN_AUTH_EMAIL, ADMIN_AUTH_SECRET);
+        document.getElementById("adminLoginForm").reset();
+        showToast("Login berhasil. Selamat datang, Admin!", "success");
+      } catch (err) {
+        if (
+          err.code === "auth/user-not-found" ||
+          err.code === "auth/invalid-credential" ||
+          err.code === "auth/invalid-login-credentials"
+        ) {
+          try {
+            await createUserWithEmailAndPassword(auth, ADMIN_AUTH_EMAIL, ADMIN_AUTH_SECRET);
+            document.getElementById("adminLoginForm").reset();
+            showToast("Akun Admin aktif di Firebase! Selamat datang.", "success");
+          } catch (createErr) {
+            console.error("Create admin auth error:", createErr);
+            alertBox.textContent =
+              createErr.code === "auth/operation-not-allowed"
+                ? "Aktifkan metode login Email/Password terlebih dahulu di Firebase Console (Authentication -> Sign-in method)."
+                : `Gagal menghubungkan ke Firebase Auth: ${createErr.message}`;
+            alertBox.className = "alert-box error";
+          }
+        } else if (err.code === "auth/operation-not-allowed") {
+          alertBox.textContent =
+            "Aktifkan metode login Email/Password terlebih dahulu di Firebase Console (Authentication -> Sign-in method).";
+          alertBox.className = "alert-box error";
         } else {
-          state.user = user;
-          state.isAdmin = false;
-          state.adminProfile = null;
-          updateAdminUI();
-          return false;
+          console.error("Firebase sign-in error:", err);
+          alertBox.textContent = `Gagal login ke server: ${err.message}`;
+          alertBox.className = "alert-box error";
         }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function handleAdminLogout() {
+      try {
+        await signOut(auth);
+        showToast("Portal dikunci kembali. Anda telah keluar.");
       } catch (error) {
-        console.error("Gagal memverifikasi role admin:", error);
-        state.user = user;
-        state.isAdmin = false;
-        updateAdminUI();
-        return false;
+        console.error("Logout error:", error);
       }
     }
 
     /* ===================================================================
-       5. DATABASE FUNCTIONS (REAL-TIME FIRESTORE LISTENERS)
+       5. DATABASE FUNCTIONS (HANYA DIAKSES SETELAH ADMIN LOGIN)
        =================================================================== */
+    function unsubscribePortalData() {
+      if (typeof state.unsubApps === "function") {
+        state.unsubApps();
+        state.unsubApps = null;
+      }
+      if (typeof state.unsubEvents === "function") {
+        state.unsubEvents();
+        state.unsubEvents = null;
+      }
+    }
+
     function subscribeToPortalData() {
-      // Listener Koleksi Kartu Aplikasi
+      unsubscribePortalData();
+      state.isLoadingApps = true;
+
       const appsQuery = query(collection(db, "applications"), orderBy("order", "asc"));
-      onSnapshot(
+      state.unsubApps = onSnapshot(
         appsQuery,
         (snapshot) => {
           state.isLoadingApps = false;
@@ -2216,7 +2268,7 @@
         },
         (error) => {
           state.isLoadingApps = false;
-          console.error("Firestore applications listener error:", error);
+          console.error("Firestore applications error:", error);
           const grid = document.getElementById("appsGridContainer");
           const emptyState = document.getElementById("appsEmptyState");
           if (grid && emptyState) {
@@ -2224,14 +2276,13 @@
             emptyState.style.display = "block";
             document.getElementById("emptyAppsTitle").textContent = "Menunggu Konfigurasi Firestore";
             document.getElementById("emptyAppsDesc").textContent =
-              "Pastikan Cloud Firestore sudah diaktifkan di Firebase Console dan Security Rules telah diterapkan.";
+              "Pastikan Cloud Firestore aktif dan Security Rules pada README.md sudah dipublikasikan di Firebase Console.";
           }
         }
       );
 
-      // Listener Koleksi Agenda Sekolah
       const eventsQuery = query(collection(db, "events"), orderBy("date", "asc"));
-      onSnapshot(
+      state.unsubEvents = onSnapshot(
         eventsQuery,
         (snapshot) => {
           state.events = snapshot.docs.map(docSnap => ({
@@ -2241,21 +2292,18 @@
           renderEvents();
         },
         (error) => {
-          console.error("Firestore events listener error:", error);
+          console.error("Firestore events error:", error);
           renderEvents();
         }
       );
     }
 
     /* ===================================================================
-       9. CRUD FUNCTIONS (CREATE, UPDATE, DELETE KARTU & AGENDA)
+       9. CRUD FUNCTIONS (KARTU APLIKASI & AGENDA SEKOLAH)
        =================================================================== */
     async function saveApplicationCard(e) {
       e.preventDefault();
-      if (!state.isAdmin) {
-        showToast("Akses ditolak. Silakan login sebagai Admin.", "error");
-        return;
-      }
+      if (!state.isAdmin) return;
 
       const alertBox = document.getElementById("appFormAlert");
       alertBox.className = "alert-box";
@@ -2269,13 +2317,13 @@
       const order = parseInt(document.getElementById("appOrder").value, 10) || 1;
 
       if (!title || !subtitle || !url) {
-        alertBox.textContent = "Nama aplikasi, keterangan singkat, dan URL link wajib diisi.";
+        alertBox.textContent = "Nama aplikasi, keterangan singkat, dan link URL wajib diisi.";
         alertBox.className = "alert-box error";
         return;
       }
 
       if (!/^https?:\/\/.+/i.test(url)) {
-        alertBox.textContent = "Format URL tidak valid. Harus diawali dengan https:// atau http://";
+        alertBox.textContent = "Format link tidak valid. Wajib diawali https:// atau http://";
         alertBox.className = "alert-box error";
         return;
       }
@@ -2303,13 +2351,13 @@
           payload.createdAt = serverTimestamp();
           payload.createdBy = state.user.uid;
           await addDoc(collection(db, "applications"), payload);
-          showToast("Kartu aplikasi baru berhasil ditambahkan!", "success");
+          showToast("Kartu aplikasi berhasil ditambahkan!", "success");
         }
 
         closeModal("appFormModal");
       } catch (error) {
-        console.error("Error saving application:", error);
-        alertBox.textContent = `Gagal menyimpan ke database: ${error.message}`;
+        console.error("Save app error:", error);
+        alertBox.textContent = `Gagal menyimpan ke Firestore: ${error.message}`;
         alertBox.className = "alert-box error";
       } finally {
         btnSave.disabled = false;
@@ -2321,74 +2369,27 @@
       const btn = document.getElementById("btnSeedStarterApps");
       btn.disabled = true;
 
+      /* 12 Kartu Sekolah (Grid 3x4 Sama Persis Susunan & Warna Foto Referensi) */
       const starterItems = [
-        {
-          title: "Web Sekolah",
-          subtitle: "Portal resmi SDN Kesilir 02",
-          url: "https://sdnkesilir02.sch.id",
-          category: "informasi",
-          icon: "globe",
-          colorTheme: "purple",
-          badge: "UTAMA",
-          order: 1
-        },
-        {
-          title: "Nilai & E-Rapor",
-          subtitle: "Input & cek hasil belajar",
-          url: "https://erapor.kemdikbud.go.id",
-          category: "akademik",
-          icon: "bar-chart-3",
-          colorTheme: "yellow",
-          badge: "",
-          order: 2
-        },
-        {
-          title: "Absensi Digital",
-          subtitle: "Kehadiran siswa & guru",
-          url: "https://absensi.sdnkesilir02.sch.id",
-          category: "absensi",
-          icon: "check-square",
-          colorTheme: "green",
-          badge: "AKTIF",
-          order: 3
-        },
-        {
-          title: "Data Guru & Staf",
-          subtitle: "Direktori pendidik sekolah",
-          url: "https://sdnkesilir02.sch.id/guru",
-          category: "informasi",
-          icon: "users",
-          colorTheme: "blue",
-          badge: "",
-          order: 4
-        },
-        {
-          title: "Perpustakaan",
-          subtitle: "Buku digital & literasi",
-          url: "https://buku.kemdikbud.go.id",
-          category: "akademik",
-          icon: "book-open",
-          colorTheme: "orange",
-          badge: "",
-          order: 5
-        },
-        {
-          title: "Administrasi TU",
-          subtitle: "Persuratan & arsip sekolah",
-          url: "https://dapodik.kemdikbud.go.id",
-          category: "administrasi",
-          icon: "folder-open",
-          colorTheme: "teal",
-          badge: "",
-          order: 6
-        }
+        { title: "Web Sekolah",    subtitle: "Profil SDN Kesilir 02", url: "https://sdnkesilir02.sch.id",        category: "informasi",    icon: "user",            colorTheme: "purple", badge: "",     order: 1  },
+        { title: "Agenda",         subtitle: "Kegiatan sekolah",      url: "https://sdnkesilir02.sch.id/agenda", category: "informasi",    icon: "calendar",        colorTheme: "orange", badge: "",     order: 2  },
+        { title: "Data Guru",      subtitle: "Direktori pendidik",    url: "https://sdnkesilir02.sch.id/guru",   category: "informasi",    icon: "users",           colorTheme: "blue",   badge: "",     order: 3  },
+        { title: "Absensi",        subtitle: "Cek kehadiran harian",  url: "https://absensi.sdnkesilir02.sch.id",category: "absensi",      icon: "clipboard-check", colorTheme: "green",  badge: "",     order: 4  },
+        { title: "Layanan Pesan",  subtitle: "Kontak & dukungan",     url: "https://sdnkesilir02.sch.id/kontak", category: "informasi",    icon: "message-circle",  colorTheme: "pink",   badge: "",     order: 5  },
+        { title: "Nilai & Rapor",  subtitle: "Lihat rekap nilai",     url: "https://erapor.kemdikbud.go.id",     category: "akademik",     icon: "bar-chart-2",     colorTheme: "yellow", badge: "",     order: 6  },
+        { title: "Galeri",         subtitle: "Foto & dokumentasi",    url: "https://sdnkesilir02.sch.id/galeri", category: "informasi",    icon: "image",           colorTheme: "cobalt", badge: "",     order: 7  },
+        { title: "BOS & Keuangan", subtitle: "Laporan administrasi",  url: "https://arkas.kemdikbud.go.id",      category: "administrasi", icon: "dollar-sign",     colorTheme: "teal",   badge: "",     order: 8  },
+        { title: "Pengumuman",     subtitle: "Info terbaru sekolah",  url: "https://sdnkesilir02.sch.id/info",   category: "informasi",    icon: "file-text",       colorTheme: "purple", badge: "BARU", order: 9  },
+        { title: "Tugas Siswa",    subtitle: "Materi & penugasan",    url: "https://classroom.google.com",       category: "akademik",     icon: "book-open",       colorTheme: "orange", badge: "",     order: 10 },
+        { title: "Ujian",          subtitle: "Jadwal & hasil ujian",  url: "https://sdnkesilir02.sch.id/ujian",  category: "akademik",     icon: "file-check-2",    colorTheme: "lime",   badge: "",     order: 11 },
+        { title: "Perpustakaan",   subtitle: "Buku & literasi",       url: "https://buku.kemdikbud.go.id",       category: "akademik",     icon: "library",         colorTheme: "sky",    badge: "",     order: 12 }
       ];
 
       try {
         const batch = writeBatch(db);
         starterItems.forEach(item => {
-          const newDocRef = doc(collection(db, "applications"));
-          batch.set(newDocRef, {
+          const ref = doc(collection(db, "applications"));
+          batch.set(ref, {
             ...item,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
@@ -2396,10 +2397,10 @@
           });
         });
         await batch.commit();
-        showToast("6 kartu bawaan SDN Kesilir 02 berhasil dibuat! Silakan edit link-nya sesuai kebutuhan.", "success");
+        showToast("12 kartu sekolah berhasil dibuat! Klik 'Edit' untuk ubah link-nya.", "success");
       } catch (error) {
-        console.error("Error seeding starter apps:", error);
-        showToast("Gagal membuat paket kartu awal: " + error.message, "error");
+        console.error("Seed error:", error);
+        showToast("Gagal memuat kartu awal: " + error.message, "error");
       } finally {
         btn.disabled = false;
       }
@@ -2433,15 +2434,15 @@
         const payload = { title, date, time, location, status, colorTheme };
         if (docId) {
           await updateDoc(doc(db, "events", docId), payload);
-          showToast("Agenda sekolah berhasil diperbarui!", "success");
+          showToast("Agenda berhasil diperbarui!", "success");
         } else {
           payload.createdAt = serverTimestamp();
           await addDoc(collection(db, "events"), payload);
-          showToast("Agenda sekolah berhasil ditambahkan!", "success");
+          showToast("Agenda berhasil ditambahkan!", "success");
         }
         closeModal("eventFormModal");
       } catch (error) {
-        console.error("Error saving event:", error);
+        console.error("Save event error:", error);
         alertBox.textContent = `Gagal menyimpan agenda: ${error.message}`;
         alertBox.className = "alert-box error";
       } finally {
@@ -2456,13 +2457,12 @@
       btn.disabled = true;
 
       try {
-        const colName = type === "app" ? "applications" : "events";
-        await deleteDoc(doc(db, colName, id));
-        showToast(type === "app" ? "Kartu aplikasi telah dihapus." : "Agenda sekolah telah dihapus.", "success");
+        await deleteDoc(doc(db, type === "app" ? "applications" : "events", id));
+        showToast(type === "app" ? "Kartu aplikasi dihapus." : "Agenda dihapus.", "success");
         closeModal("confirmDeleteModal");
       } catch (error) {
-        console.error("Error deleting document:", error);
-        showToast("Gagal menghapus data: " + error.message, "error");
+        console.error("Delete error:", error);
+        showToast("Gagal menghapus: " + error.message, "error");
       } finally {
         btn.disabled = false;
         state.pendingDelete = null;
@@ -2531,70 +2531,57 @@
     function toggleDrawer(open) {
       const drawer = document.getElementById("sideDrawer");
       const backdrop = document.getElementById("drawerBackdrop");
-      if (open) {
-        drawer.classList.add("open");
-        backdrop.classList.add("open");
-      } else {
-        drawer.classList.remove("open");
-        backdrop.classList.remove("open");
-      }
+      if (!drawer || !backdrop) return;
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
     }
 
     function setupEventListeners() {
+      // Form Login Admin
+      document.getElementById("adminLoginForm").addEventListener("submit", handleAdminLogin);
+
       // Drawer
       document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
       document.getElementById("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
 
+      document.getElementById("drawerAddAppBtn").addEventListener("click", () => {
+        toggleDrawer(false);
+        openAddAppModal();
+      });
+
+      document.getElementById("drawerManageModeBtn").addEventListener("click", () => {
+        toggleDrawer(false);
+        state.manageMode = !state.manageMode;
+        updateManageModeUI();
+      });
+
+      document.getElementById("drawerAddEventBtn").addEventListener("click", () => {
+        toggleDrawer(false);
+        openAddEventModal();
+      });
+
+      document.getElementById("drawerLogoutBtn").addEventListener("click", handleAdminLogout);
+
       document.querySelectorAll("[data-drawer-cat]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const cat = btn.getAttribute("data-drawer-cat");
-          state.selectedCategory = cat;
-          document.querySelectorAll(".cat-pill").forEach(p => {
-            p.classList.toggle("active", p.getAttribute("data-category") === cat);
-          });
+          state.selectedCategory = btn.getAttribute("data-drawer-cat");
           renderApplications();
           toggleDrawer(false);
         });
       });
 
-      document.querySelectorAll("[data-drawer-action]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const action = btn.getAttribute("data-drawer-action");
-          toggleDrawer(false);
-          if (action === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-          if (action === "events") document.getElementById("eventsSection").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      document.getElementById("drawerAdminBtn").addEventListener("click", async () => {
-        toggleDrawer(false);
-        if (state.isAdmin) {
-          await signOut(auth);
-          showToast("Anda telah keluar dari Mode Admin.");
-        } else {
-          openModal("loginModal");
-        }
-      });
-
-      // Header Actions
+      // Header Buttons
       document.getElementById("headerNotifBtn").addEventListener("click", () => {
         document.getElementById("eventsSection").scrollIntoView({ behavior: "smooth" });
       });
 
-      document.getElementById("headerProfileBtn").addEventListener("click", () => {
-        if (state.isAdmin) {
-          document.getElementById("adminBar").scrollIntoView({ behavior: "smooth" });
-          showToast("Mode Admin aktif.");
-        } else {
-          document.getElementById("loginAlert").className = "alert-box";
-          openModal("loginModal");
-        }
+      document.getElementById("headerAvatarBtn").addEventListener("click", () => {
+        toggleDrawer(true);
       });
 
-      // Search Input
+      // Search
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
-
       searchInput.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
         clearSearchBtn.classList.toggle("visible", state.searchQuery.length > 0);
@@ -2609,28 +2596,23 @@
         searchInput.focus();
       });
 
-      // Category Filter Pills
-      document.getElementById("categoryBar").addEventListener("click", (e) => {
-        const pill = e.target.closest(".cat-pill");
-        if (!pill) return;
-        state.selectedCategory = pill.getAttribute("data-category");
-        document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        renderApplications();
+      // Quick Access Actions
+      document.getElementById("btnToggleManageMode").addEventListener("click", () => {
+        state.manageMode = !state.manageMode;
+        updateManageModeUI();
       });
 
-      document.getElementById("resetFilterBtn").addEventListener("click", () => {
-        state.selectedCategory = "all";
-        state.searchQuery = "";
-        searchInput.value = "";
-        clearSearchBtn.classList.remove("visible");
-        document.querySelectorAll(".cat-pill").forEach(p => {
-          p.classList.toggle("active", p.getAttribute("data-category") === "all");
-        });
-        renderApplications();
+      document.getElementById("btnOpenAddApp").addEventListener("click", openAddAppModal);
+      document.getElementById("btnEmptyAddApp").addEventListener("click", openAddAppModal);
+      document.getElementById("btnSeedStarterApps").addEventListener("click", seedStarterSchoolApps);
+      document.getElementById("btnOpenAddEvent").addEventListener("click", openAddEventModal);
+
+      document.getElementById("btnViewAllEvents").addEventListener("click", () => {
+        state.showAllEvents = !state.showAllEvents;
+        renderEvents();
       });
 
-      // Klik Kartu Aplikasi & Tombol Edit/Hapus Kartu (Event Delegation)
+      // Delegasi Klik Kartu Aplikasi
       const appsGrid = document.getElementById("appsGridContainer");
       appsGrid.addEventListener("click", (e) => {
         const editBtn = e.target.closest('[data-action="edit-app"]');
@@ -2647,7 +2629,7 @@
           const item = state.applications.find(a => a.id === id);
           state.pendingDelete = { type: "app", id, title: item?.title || "kartu ini" };
           document.getElementById("deleteConfirmMessage").textContent =
-            `Apakah Anda yakin ingin menghapus kartu aplikasi "${state.pendingDelete.title}"?`;
+            `Yakin ingin menghapus kartu aplikasi "${state.pendingDelete.title}"?`;
           openModal("confirmDeleteModal");
           return;
         }
@@ -2661,20 +2643,7 @@
         }
       });
 
-      appsGrid.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          const card = e.target.closest("[data-open-url]");
-          if (card) {
-            e.preventDefault();
-            const targetUrl = card.getAttribute("data-open-url");
-            if (targetUrl && targetUrl !== "#") {
-              window.open(targetUrl, "_blank", "noopener,noreferrer");
-            }
-          }
-        }
-      });
-
-      // Klik Edit / Hapus Agenda (Event Delegation)
+      // Delegasi Klik Agenda
       document.getElementById("eventsListContainer").addEventListener("click", (e) => {
         const editBtn = e.target.closest('[data-action="edit-event"]');
         if (editBtn) {
@@ -2688,63 +2657,12 @@
           const ev = state.events.find(x => x.id === id);
           state.pendingDelete = { type: "event", id, title: ev?.title || "agenda ini" };
           document.getElementById("deleteConfirmMessage").textContent =
-            `Apakah Anda yakin ingin menghapus agenda "${state.pendingDelete.title}"?`;
+            `Yakin ingin menghapus agenda "${state.pendingDelete.title}"?`;
           openModal("confirmDeleteModal");
         }
       });
 
-      // Admin Buttons
-      document.getElementById("btnOpenAddApp").addEventListener("click", openAddAppModal);
-      document.getElementById("btnEmptyAddApp").addEventListener("click", openAddAppModal);
-      document.getElementById("btnSeedStarterApps").addEventListener("click", seedStarterSchoolApps);
-      document.getElementById("btnOpenAddEvent").addEventListener("click", openAddEventModal);
-      document.getElementById("btnSectionAddEvent").addEventListener("click", openAddEventModal);
-
-      document.getElementById("btnLogoutAdmin").addEventListener("click", async () => {
-        await signOut(auth);
-        showToast("Berhasil keluar dari sesi Admin.");
-      });
-
-      // Login Form Submit
-      document.getElementById("loginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
-        const alertBox = document.getElementById("loginAlert");
-        const submitBtn = document.getElementById("btnSubmitLogin");
-
-        alertBox.className = "alert-box";
-        submitBtn.disabled = true;
-
-        try {
-          const cred = await signInWithEmailAndPassword(auth, email, password);
-          const hasAdminDoc = await verifyAdminAccess(cred.user);
-
-          if (hasAdminDoc) {
-            closeModal("loginModal");
-            document.getElementById("loginForm").reset();
-            showToast("Selamat datang, Admin SDN Kesilir 02!", "success");
-          } else {
-            alertBox.innerHTML =
-              `Akun berhasil autentikasi, tetapi UID <strong>${escapeHtml(cred.user.uid)}</strong> belum terdaftar di koleksi <code>admins</code> pada Cloud Firestore.`;
-            alertBox.className = "alert-box info";
-          }
-        } catch (error) {
-          console.error("Login error:", error);
-          let msg = "Email atau kata sandi Admin salah.";
-          if (error.code === "auth/too-many-requests") {
-            msg = "Terlalu banyak percobaan login. Silakan coba beberapa saat lagi.";
-          } else if (error.code === "auth/operation-not-allowed") {
-            msg = "Metode login Email/Password belum diaktifkan di Firebase Console.";
-          }
-          alertBox.textContent = msg;
-          alertBox.className = "alert-box error";
-        } finally {
-          submitBtn.disabled = false;
-        }
-      });
-
-      // Form Aplikasi & Live Preview Listeners
+      // Form Aplikasi & Live Preview
       document.getElementById("appForm").addEventListener("submit", saveApplicationCard);
       ["appTitle", "appSubtitle", "appBadge"].forEach(id => {
         document.getElementById(id).addEventListener("input", updateLiveCardPreview);
@@ -2768,11 +2686,9 @@
       document.getElementById("eventForm").addEventListener("submit", saveEventItem);
       document.getElementById("btnConfirmDelete").addEventListener("click", executeConfirmedDelete);
 
-      // Tutup Modal Buttons & Backdrop
+      // Tutup Modal
       document.querySelectorAll("[data-close-modal]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          closeModal(btn.getAttribute("data-close-modal"));
-        });
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
       });
 
       document.querySelectorAll(".modal-overlay").forEach(overlay => {
@@ -2781,7 +2697,7 @@
         });
       });
 
-      // Bottom Navigation Tabs
+      // Bottom Navigation
       document.querySelectorAll(".nav-tab").forEach(tab => {
         tab.addEventListener("click", () => {
           const navTarget = tab.getAttribute("data-nav");
@@ -2789,20 +2705,15 @@
           tab.classList.add("active");
 
           if (navTarget === "home") {
+            state.selectedCategory = "all";
+            renderApplications();
             window.scrollTo({ top: 0, behavior: "smooth" });
-          } else if (navTarget === "search") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            setTimeout(() => document.getElementById("searchInput").focus(), 250);
           } else if (navTarget === "events") {
             document.getElementById("eventsSection").scrollIntoView({ behavior: "smooth" });
-          } else if (navTarget === "admin") {
-            if (state.isAdmin) {
-              document.getElementById("adminBar").scrollIntoView({ behavior: "smooth" });
-              showToast("Anda sedang masuk sebagai Admin.");
-            } else {
-              document.getElementById("loginAlert").className = "alert-box";
-              openModal("loginModal");
-            }
+          } else if (navTarget === "add") {
+            openAddAppModal();
+          } else if (navTarget === "more") {
+            toggleDrawer(true);
           }
         });
       });
@@ -2817,10 +2728,15 @@
 
       refreshIcons();
       setupEventListeners();
-      subscribeToPortalData();
 
-      onAuthStateChanged(auth, async (user) => {
-        await verifyAdminAccess(user);
+      // Hanya buka portal jika akun Firebase yang terautentikasi adalah Admin resmi
+      onAuthStateChanged(auth, (user) => {
+        if (user && user.email === ADMIN_AUTH_EMAIL) {
+          unlockAdminPortal(user);
+        } else {
+          if (user) signOut(auth).catch(() => {});
+          lockAdminPortal();
+        }
       });
     }
 
